@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroudg - Premium Detailing</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --graphite: #333333;
+            --light-graphite: #555555;
+            --white: #FFFFFF;
+            --light-bg: #f8f8f8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--graphite);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border-radius: 50%;
+            margin-right: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 60%;
+            height: 80%;
+            background: linear-gradient(to right, rgba(255,255,255,0.8), rgba(255,255,255,0.2));
+            transform: skewX(-15deg);
+        }
+        
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--graphite);
+            letter-spacing: 1px;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: var(--light-graphite);
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--graphite);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--gold);
+        }
+        
+        .cta-button {
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--dark-gold);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1624138789449-2d0e2ab8bb62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--graphite);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        .section-title p {
+            color: var(--light-graphite);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            height: 200px;
+            background-color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-icon.capital {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+        }
+        
+        .service-icon.asset {
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+        }
+        
+        .service-icon.equity {
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+        }
+        
+        .service-icon.vault {
+            background: linear-gradient(135deg, #003366, #001a33);
+        }
+        
+        .service-icon i {
+            font-size: 60px;
+            color: var(--white);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .service-icon::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 60%;
+            height: 80%;
+            background: linear-gradient(to right, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+            transform: skewX(-15deg);
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--graphite);
+        }
+        
+        .service-content p {
+            color: var(--light-graphite);
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--graphite);
+            margin-bottom: 20px;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--graphite);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--light-graphite);
+        }
+        
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1603712610496-5366acb0a364?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(212, 175, 55, 0.9), rgba(184, 134, 11, 0.9)), url('https://images.unsplash.com/photo-1624138789449-2d0e2ab8bb62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--graphite);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #cccccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                width: 100%;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>SCROUDG</h1>
+                    <p>PREMIUM DETAILING</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="cta-button">Записаться</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Премиальный детейлинг для вашего автомобиля</h2>
+            <p>Мы превращаем ваш автомобиль в объект инвестиций, сохраняя и преумножая его стоимость с помощью безупречного ухода</p>
+            <a href="#services" class="cta-button">Наши пакеты услуг</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши Пакеты Услуг</h2>
+                <p>Выберите уровень заботы, который соответствует потребностям вашего автомобиля</p>
+            </div>
+            <div class="services-grid">
+                <!-- Capital -->
+                <div class="service-card">
+                    <div class="service-icon capital">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Capital</h3>
+                        <p>Базовый пакет для поддержания безупречного вида вашего автомобиля</p>
+                        <ul class="service-features">
+                            <li>Глубокая мойка кузова и дисков</li>
+                            <li>Чистка салона пылесосом</li>
+                            <li>Полировка фар</li>
+                            <li>Чернение резины</li>
+                            <li>Кондиционирование пластика</li>
+                        </ul>
+                        <div class="price">от 5 000 ₽</div>
+                        <a href="#contact" class="cta-button">Выбрать</a>
+                    </div>
+                </div>
+                
+                <!-- Asset -->
+                <div class="service-card">
+                    <div class="service-icon asset">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Asset</h3>
+                        <p>Расширенный уход с защитными покрытиями для сохранения ценности</p>
+                        <ul class="service-features">
+                            <li>Всё из пакета Capital</li>
+                            <li>Защитное восковое покрытие</li>
+                            <li>Чистка и кондиционирование кожи</li>
+                            <li>Озонирование салона</li>
+                            <li>Полировка кузова</li>
+                        </ul>
+                        <div class="price">от 12 000 ₽</div>
+                        <a href="#contact" class="cta-button">Выбрать</a>
+                    </div>
+                </div>
+                
+                <!-- Equity -->
+                <div class="service-card">
+                    <div class="service-icon equity">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Equity</h3>
+                        <p>Премиальный детейлинг с коррекцией ЛКП и керамическим покрытием</p>
+                        <ul class="service-features">
+                            <li>Всё из пакета Asset</li>
+                            <li>Коррекция лако-красочного покрытия</li>
+                            <li>Нанесение керамического покрытия</li>
+                            <li>Химчистка салона</li>
+                            <li>Защита стекол</li>
+                        </ul>
+                        <div class="price">от 25 000 ₽</div>
+                        <a href="#contact" class="cta-button">Выбрать</a>
+                    </div>
+                </div>
+                
+                <!-- Vault -->
+                <div class="service-card">
+                    <div class="service-icon vault">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Vault</h3>
+                        <p>Эксклюзивное годовое обслуживание для максимальной защиты</p>
+                        <ul class="service-features">
+                            <li>Всё из пакета Equity</li>
+                            <li>Годовая программа обслуживания</li>
+                            <li>Эксклюзивные материалы</li>
+                            <li>Приоритетная запись</li>
+                            <li>Мобильный сервис</li>
+                        </ul>
+                        <div class="price">от 80 000 ₽</div>
+                        <a href="#contact" class="cta-button">Выбрать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Почему выбирают Scroudg?</h2>
+                    <p>Scroudg — это не просто детейлинг, это философия сохранения и преумножения ценности вашего автомобиля. Мы относимся к вашему автомобилю как к капиталу, который требует профессионального управления.</p>
+                    <p>Наша команда состоит из сертифицированных специалистов, использующих только премиальные материалы и оборудование. Каждый автомобиль проходит многоэтапную проверку качества.</p>
+                    <p>Мы понимаем, что ваш автомобиль — это не просто средство передвижения, а инвестиция, статус и предмет гордости. Доверьте его заботу профессионалам.</p>
+                    <a href="#contact" class="cta-button">Связаться с нами</a>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Готовы повысить стоимость вашего автомобиля?</h2>
+            <p>Запишитесь на бесплатную консультацию и получите индивидуальный расчет для вашего автомобиля</p>
+            <a href="tel:+78001234567" class="cta-button">Позвонить: 8 (800) 123-45-67</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Scroudg</h3>
+                    <p>Премиальный детейлинг сервис, который превращает ваш автомобиль в объект инвестиций.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Детейлинговая, 15</p>
+                    <p><i class="fas fa-phone"></i> 8 (800) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@scroudg.ru</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 9:00 - 20:00</p>
+                    <p>Сб-Вс: 10:00 - 18:00</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Scroudg Premium Detailing. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Изменение прозрачности хедера при скролле
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                header.style.backgroundColor = 'var(--white)';
+            }
+        });
+    </script>
+</body>
+</html>
